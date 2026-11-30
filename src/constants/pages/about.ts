@@ -158,6 +158,73 @@ export const EXPERIENCE_TIMELINE: TimelineGroupItem[] = [
       },
     ],
   },
+  {
+    id: "group-personal",
+    period: "2025.03 — 2025.08",
+    organization: "PERSONAL WORK",
+    subtitle: "개인 프로젝트 작업",
+    badge: "PERSONAL",
+    projects: [
+      {
+        id: "proj-gh",
+        period: "2025.03 — 2025.08",
+        title: "GhostHunterRPG",
+        type: "GAME",
+        role: "UNITY3D",
+        summary: "Unity 3D TPS RPG 게임",
+      },
+    ],
+  },
+  {
+    id: "group-sbs",
+    period: "2026.04 — 2026.08",
+    organization: "SBS GAME ACADEMY",
+    subtitle: "SBS게임아카데미 게임 개발 과정 수료",
+    badge: "EDUCATION",
+    projects: [
+      {
+        id: "edu-ue5",
+        period: "2025.05 — 2025.11",
+        title: "언리얼 과정",
+        type: "EDUCATION",
+        role: "ENGINE",
+        summary: "언리얼5 기초 및 심화 과정 수료",
+      },
+      {
+        id: "edu-unity",
+        period: "2024.09 — 2025.03",
+        title: "유니티 과정",
+        type: "EDUCATION",
+        role: "ENGINE",
+        summary: "유니티 기초 및 심화 과정 수료",
+      },
+      {
+        id: "edu-programming",
+        period: "2024.03 — 2024.09",
+        title: "기초 프로그래밍 과정",
+        type: "EDUCATION",
+        role: "PROGRAMMING",
+        summary: "프로그래밍 기초 및 C#/C++ 과정 수료",
+      },
+    ],
+  },
+  {
+    id: "group-personal",
+    period: "2024.04.27",
+    organization: "PERSONAL WORK",
+    subtitle: "자격증 취득",
+    badge: "CERTIFICATIONS",
+    projects: [
+      {
+        id: "cert-eip",
+        period: "2024.04.27",
+        title: "정보처리기사 1급",
+        type: "CERTIFICATIONS",
+        role: "",
+        summary: "정보처리기사 1급 자격증 취득",
+      },
+    ],
+  },
 ];
 
 /**
