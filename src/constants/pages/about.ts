@@ -27,9 +27,9 @@ export const ABOUT_PROFILE = {
   locationBadge: "SEOUL, KR — AVAILABLE FOR COLLABORATION",
   avatarUrl: "/images/profile-image.jpg",
   philosophyHeadline:
-    "모듈형 CSS 아키텍처와 Next.js·Supabase 서버리스 파이프라인을 결합해 기획부터 데이터 자동화까지 설계하는 프론트엔드 개발자입니다.",
+    "기획과 시스템 설계부터 인터페이스 구현, 배포 검증까지 프로덕트의 전 과정을 이해하며 사용자의 경험과 신뢰를 완성하는 프론트엔드 개발자입니다.",
   philosophySub:
-    "시맨틱 마크업과 디자인 토큰 시스템의 구조적 명료함을 바탕으로, 안정적인 상태 관리와 AI 기반 워크플로우 자동화를 프로덕트에 녹여냅니다.",
+    "기획 의도를 명확한 컴포넌트 아키텍처로 풀어내고 확장 가능한 서비스를 구축합니다. 유연한 소통과 끈기 있는 문제 해결로 사용자와 팀 모두에게 신뢰받는 완성도 높은 웹 서비스를 만듭니다.",
   metrics: {
     trainingPeriod: "02+ YEARS",
     trainingSub: "WEB & GAME DEV TRAINING",
