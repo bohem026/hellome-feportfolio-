@@ -125,12 +125,16 @@ body {
   /* Hero Section */
   .hero.hero--interactive {
     position: relative;
+    width: 100vw;
+    margin-left: calc(
+      50% - 50vw
+    );
     overflow: hidden;
     display: flex;
     flex-direction: column;
     justify-content: center;
     min-height: 82vh;
-    padding: 7.5rem 4rem;
+    padding: 7.5rem 0;
     // background-color: #faf9f6;
     --mouse-x: 50%;
     --mouse-y: 35%;
