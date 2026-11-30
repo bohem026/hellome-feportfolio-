@@ -133,22 +133,45 @@ export function AboutPage() {
 
               {/* 우측: 수직 타임라인 트랙 & 하위 프로젝트 노드 */}
               <div className="group-track-col">
-                {group.projects.map((proj) => (
-                  <div key={proj.id} className="timeline-node">
-                    <div className="node-marker" />
-                    <div className="node-content">
-                      <div className="node-top">
-                        <span className="node-period">{proj.period}</span>
-                        <div className="node-tags">
-                          <span className="type-chip">{proj.type}</span>
-                          <span className="role-chip">{proj.role}</span>
+                {group.projects.map((proj) => {
+                  const hasType = Array.isArray(proj.type)
+                    ? proj.type.length > 0
+                    : Boolean(proj.type?.trim());
+                  const hasRole = Array.isArray(proj.role)
+                    ? proj.role.length > 0
+                    : Boolean(proj.role?.trim());
+
+                  return (
+                    <div key={proj.id} className="timeline-node">
+                      <div className="node-marker" />
+                      <div className="node-content">
+                        <div className="node-top">
+                          <span className="node-period">{proj.period}</span>
+                          {(hasType || hasRole) && (
+                            <div className="node-tags">
+                              {hasType && (
+                                <span className="type-chip">
+                                  {Array.isArray(proj.type)
+                                    ? proj.type.join(" / ")
+                                    : proj.type}
+                                </span>
+                              )}
+                              {hasRole && (
+                                <span className="role-chip">
+                                  {Array.isArray(proj.role)
+                                    ? proj.role.join(" / ")
+                                    : proj.role}
+                                </span>
+                              )}
+                            </div>
+                          )}
                         </div>
+                        <h4 className="node-title">{proj.title}</h4>
+                        <p className="node-summary">{proj.summary}</p>
                       </div>
-                      <h4 className="node-title">{proj.title}</h4>
-                      <p className="node-summary">{proj.summary}</p>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           ))}
