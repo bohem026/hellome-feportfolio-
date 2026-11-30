@@ -57,7 +57,7 @@ export function Header() {
           })}
         </nav>
 
-        <div className="global-header__right">
+        {/* <div className="global-header__right">
           <span
             className="status-badge"
             style={{ cursor: "pointer" }}
@@ -80,7 +80,7 @@ export function Header() {
               JH
             </span>
           </div>
-        </div>
+        </div> */}
       </header>
 
       {/* 테스트용 */}
