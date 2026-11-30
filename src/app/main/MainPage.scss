@@ -126,9 +126,7 @@ body {
   .hero.hero--interactive {
     position: relative;
     width: 100vw;
-    margin-left: calc(
-      50% - 50vw
-    );
+    margin-left: calc(50% - 50vw);
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -140,12 +138,12 @@ body {
     --mouse-y: 35%;
 
     @media (max-width: 1024px) {
-      padding: 6rem 2.5rem;
+      padding: 6rem 0;
     }
 
     @media (max-width: 768px) {
       min-height: auto;
-      padding: 4.5rem 1.5rem;
+      padding: 4.5rem 0;
     }
 
     /* 1. 게시된 프로젝트 썸네일 배경 슬라이드쇼 (상하 전체 확장) */
@@ -234,6 +232,14 @@ body {
       position: relative;
       z-index: 2;
       width: 100%;
+
+      @media (max-width: 1024px) {
+        padding: 0 2.5rem;
+      }
+
+      @media (max-width: 768px) {
+        padding: 0 1.5rem;
+      }
 
       .hero__title {
         margin: 0 0 2.25rem 0;
