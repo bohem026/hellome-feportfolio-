@@ -1,7 +1,7 @@
 .slot-metric-wrap {
   display: inline-flex;
   align-items: baseline;
-  font-variant-numeric: tabular-nums; // ✅ 숫자 자릿수 폭 고정으로 흔들림 방지
+  font-variant-numeric: tabular-nums;
 
   .slot-digits {
     display: inline-flex;

@@ -309,6 +309,13 @@ body {
         display: grid;
         grid-template-columns: 300px minmax(0, 1fr);
 
+        transition:
+          border-color 0.28s ease,
+          box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+          opacity 0.28s ease;
+        opacity: 0.72;
+
         @media (max-width: 860px) {
           grid-template-columns: 1fr;
         }
@@ -470,6 +477,43 @@ body {
               }
             }
           }
+        }
+
+        &.is-active-group {
+          opacity: 1;
+          border-color: #111111;
+          box-shadow: 6px 6px 0px #111111; // 메인 페이지 CMD 카드와 통일된 오프셋 섀도우
+          transform: translate(-3px, -3px);
+
+          .group-header-col {
+            background-color: #f4f3ef;
+
+            .group-badge {
+              background-color: #111111;
+              color: #faf9f6;
+            }
+          }
+
+          .group-track-col {
+            .timeline-node {
+              border-left-color: #111111;
+
+              &:last-child {
+                border-left-color: transparent;
+              }
+
+              .node-marker {
+                transform: scale(1.25);
+                box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.12);
+              }
+            }
+          }
+        }
+
+        .node-marker {
+          transition:
+            transform 0.25s ease,
+            box-shadow 0.25s ease;
         }
       }
     }
