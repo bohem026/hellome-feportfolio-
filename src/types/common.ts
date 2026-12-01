@@ -85,3 +85,17 @@ export interface AiTroubleshootingData {
   key_learnings?: string[];
   message?: string;
 }
+
+/* ==========================================================================
+   수치 전용 슬롯머신 롤링 애니메이션 관련 타입 정의
+   ========================================================================== */
+export interface SlotNumberProps {
+  /** 목표 숫자 (예: 2, 5, 9) */
+  target: number;
+  /** 자릿수 패딩 (예: 2 -> "02", "05") */
+  padLength?: number;
+  /** 숫자 앞 고정 텍스트 */
+  prefix?: string;
+  /** 숫자 뒤 고정 텍스트 */
+  suffix?: string;
+}
