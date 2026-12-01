@@ -1,7 +1,27 @@
-import { useState, useCallback, useEffect, useRef } from "react";
+import { useState, useCallback, useEffect, useRef, useMemo } from "react";
 import { ABOUT_PROFILE, EXPERIENCE_TIMELINE } from "@/constants";
 import { useProjects } from "@/hooks";
 import { ToastType } from "@/components/Toast";
+
+/**
+ * 수치값이 포함된 문자열을 파싱하여 수치값과 접두/접미사를 분리
+ * ex) "02+ YEARS" -> { target: 2, padLength: 2, prefix: "", suffix: "+ YEARS" }
+ * @param raw
+ * @returns
+ */
+function parseMetricSlot(raw: string) {
+  const match = raw.match(/^(.*?)(\d+)(.*)$/);
+  if (!match) {
+    return { target: 0, padLength: 0, prefix: "", suffix: raw };
+  }
+  const [, prefix, numStr, suffix] = match;
+  return {
+    target: Number(numStr),
+    padLength: numStr.length > 1 && numStr.startsWith("0") ? numStr.length : 0,
+    prefix,
+    suffix,
+  };
+}
 
 export function useAboutPage() {
   const { projects, isLoading: isProjectsLoading } = useProjects();
@@ -57,6 +77,20 @@ export function useAboutPage() {
   const archivedCountDisplay = isProjectsLoading
     ? "--"
     : String(projects.length).padStart(2, "0");
+
+  /**===============================================================
+   * hooks for timeline scroll detection below
+   =================================================================*/
+
+  const trainingSlot = useMemo(
+    () => parseMetricSlot(ABOUT_PROFILE.metrics.trainingPeriod),
+    [],
+  );
+  const timezoneSlot = useMemo(
+    () => parseMetricSlot(ABOUT_PROFILE.metrics.timezone),
+    [],
+  );
+  const publishedProjectCount = projects?.length ?? 0;
 
   const [activeGroupId, setActiveGroupId] = useState<string | null>(
     EXPERIENCE_TIMELINE[0]?.id ?? null,
@@ -150,5 +184,9 @@ export function useAboutPage() {
     handleComingSoon,
     activeGroupId,
     setGroupRef,
+    trainingSlot,
+    timezoneSlot,
+    publishedProjectCount,
+    isProjectsLoading,
   };
 }

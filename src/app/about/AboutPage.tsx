@@ -22,6 +22,10 @@ export function AboutPage() {
     handleComingSoon,
     activeGroupId,
     setGroupRef,
+    trainingSlot,
+    timezoneSlot,
+    publishedProjectCount,
+    isProjectsLoading,
   } = useAboutPage();
 
   return (
@@ -69,31 +73,53 @@ export function AboutPage() {
           <div className="metric-card">
             <span className="metric-label">DEV TRAINING</span>
             <span className="metric-value">
-              <SlotNumber target={2} padLength={2} suffix="+ YEARS" />
+              <SlotNumber
+                target={trainingSlot.target}
+                padLength={trainingSlot.padLength}
+                prefix={trainingSlot.prefix}
+                suffix={trainingSlot.suffix}
+              />
             </span>
-            <span className="metric-sub">WEB &amp; GAME DEV TRAINING</span>
+            <span className="metric-sub">
+              {ABOUT_PROFILE.metrics.trainingSub}
+            </span>
           </div>
 
           <div className="metric-card">
             <span className="metric-label">ARCHIVED PROJECTS</span>
             <span className="metric-value">
-              <SlotNumber target={5} padLength={2} />
+              {isProjectsLoading ? (
+                "--"
+              ) : (
+                <SlotNumber target={publishedProjectCount} padLength={2} />
+              )}
             </span>
             <span className="metric-sub">SYNCED VIA GITHUB API</span>
           </div>
 
           <div className="metric-card">
             <span className="metric-label">CORE &amp; SIDE STACK</span>
-            <span className="metric-value stack-val">TS / REACT / NEXT.JS</span>
-            <span className="metric-sub">SIDE: UNITY / UE5 / C++ / C#</span>
+            <span className="metric-value stack-val">
+              {ABOUT_PROFILE.metrics.mainStack}
+            </span>
+            <span className="metric-sub">
+              {ABOUT_PROFILE.metrics.sideStack}
+            </span>
           </div>
 
           <div className="metric-card">
             <span className="metric-label">TIMEZONE</span>
             <span className="metric-value">
-              <SlotNumber target={9} prefix="UTC+" />
+              <SlotNumber
+                target={timezoneSlot.target}
+                padLength={timezoneSlot.padLength}
+                prefix={timezoneSlot.prefix}
+                suffix={timezoneSlot.suffix}
+              />
             </span>
-            <span className="metric-sub">SEOUL, SOUTH KOREA</span>
+            <span className="metric-sub">
+              {ABOUT_PROFILE.metrics.timezoneSub}
+            </span>
           </div>
         </div>
       </section>
