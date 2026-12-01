@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
 import Link from "next/link";
 import {
   ABOUT_PROFILE,
@@ -20,6 +20,8 @@ export function AboutPage() {
     handleCloseToast,
     handleCopyEmail,
     handleComingSoon,
+    activeGroupId,
+    setGroupRef,
   } = useAboutPage();
 
   return (
@@ -62,41 +64,36 @@ export function AboutPage() {
         </div>
 
         {/* 핵심 지표 그리드 */}
-        <div className="metrics-grid">
+        {/* 추가: 수치값만 SlotNumber 컴포넌트 적용 */}
+        <div className="metrics-grid" data-reveal>
           <div className="metric-card">
             <span className="metric-label">DEV TRAINING</span>
-            <strong className="metric-value">
-              {ABOUT_PROFILE.metrics.trainingPeriod}
-            </strong>
-            <span className="metric-sub">
-              {ABOUT_PROFILE.metrics.trainingSub}
+            <span className="metric-value">
+              <SlotNumber target={2} padLength={2} suffix="+ YEARS" />
             </span>
+            <span className="metric-sub">WEB &amp; GAME DEV TRAINING</span>
           </div>
 
           <div className="metric-card">
             <span className="metric-label">ARCHIVED PROJECTS</span>
-            <strong className="metric-value">{archivedCountDisplay}</strong>
+            <span className="metric-value">
+              <SlotNumber target={5} padLength={2} />
+            </span>
             <span className="metric-sub">SYNCED VIA GITHUB API</span>
           </div>
 
           <div className="metric-card">
-            <span className="metric-label">CORE & SIDE STACK</span>
-            <strong className="metric-value stack-val">
-              {ABOUT_PROFILE.metrics.mainStack}
-            </strong>
-            <span className="metric-sub">
-              {ABOUT_PROFILE.metrics.sideStack}
-            </span>
+            <span className="metric-label">CORE &amp; SIDE STACK</span>
+            <span className="metric-value stack-val">TS / REACT / NEXT.JS</span>
+            <span className="metric-sub">SIDE: UNITY / UE5 / C++ / C#</span>
           </div>
 
           <div className="metric-card">
             <span className="metric-label">TIMEZONE</span>
-            <strong className="metric-value">
-              {ABOUT_PROFILE.metrics.timezone}
-            </strong>
-            <span className="metric-sub">
-              {ABOUT_PROFILE.metrics.timezoneSub}
+            <span className="metric-value">
+              <SlotNumber target={9} prefix="UTC+" />
             </span>
+            <span className="metric-sub">SEOUL, SOUTH KOREA</span>
           </div>
         </div>
       </section>
@@ -120,62 +117,72 @@ export function AboutPage() {
         </div>
 
         <div className="timeline-groups">
-          {EXPERIENCE_TIMELINE.map((group) => (
-            <div key={group.id} className="timeline-group-card">
-              {/* 좌측: 기관 및 전체 소속 기간 */}
-              <div className="group-header-col">
-                <div className="group-meta">
-                  <span className="group-period">{group.period}</span>
-                  <span className="group-badge">{group.badge}</span>
+          {EXPERIENCE_TIMELINE.map((group) => {
+            const isActive = activeGroupId === group.id;
+            return (
+              <div
+                key={group.id}
+                ref={setGroupRef(group.id)}
+                data-group-id={group.id}
+                className={`timeline-group-card ${
+                  isActive ? "is-active-group" : ""
+                }`}
+              >
+                {/* 좌측: 기관 및 전체 소속 기간 */}
+                <div className="group-header-col">
+                  <div className="group-meta">
+                    <span className="group-period">{group.period}</span>
+                    <span className="group-badge">{group.badge}</span>
+                  </div>
+                  <h3 className="group-org">{group.organization}</h3>
+                  <p className="group-subtitle">{group.subtitle}</p>
                 </div>
-                <h3 className="group-org">{group.organization}</h3>
-                <p className="group-subtitle">{group.subtitle}</p>
-              </div>
 
-              {/* 우측: 수직 타임라인 트랙 & 하위 프로젝트 노드 */}
-              <div className="group-track-col">
-                {group.projects.map((proj) => {
-                  const hasType = Array.isArray(proj.type)
-                    ? proj.type.length > 0
-                    : Boolean(proj.type?.trim());
-                  const hasRole = Array.isArray(proj.role)
-                    ? proj.role.length > 0
-                    : Boolean(proj.role?.trim());
+                {/* 우측: 수직 타임라인 트랙 & 하위 프로젝트 노드 */}
+                <div className="group-track-col">
+                  {group.projects.map((proj) => {
+                    const hasType = Array.isArray(proj.type)
+                      ? proj.type.length > 0
+                      : Boolean(proj.type?.trim());
+                    const hasRole = Array.isArray(proj.role)
+                      ? proj.role.length > 0
+                      : Boolean(proj.role?.trim());
 
-                  return (
-                    <div key={proj.id} className="timeline-node">
-                      <div className="node-marker" />
-                      <div className="node-content">
-                        <div className="node-top">
-                          <span className="node-period">{proj.period}</span>
-                          {(hasType || hasRole) && (
-                            <div className="node-tags">
-                              {hasType && (
-                                <span className="type-chip">
-                                  {Array.isArray(proj.type)
-                                    ? proj.type.join(" / ")
-                                    : proj.type}
-                                </span>
-                              )}
-                              {hasRole && (
-                                <span className="role-chip">
-                                  {Array.isArray(proj.role)
-                                    ? proj.role.join(" / ")
-                                    : proj.role}
-                                </span>
-                              )}
-                            </div>
-                          )}
+                    return (
+                      <div key={proj.id} className="timeline-node">
+                        <div className="node-marker" />
+                        <div className="node-content">
+                          <div className="node-top">
+                            <span className="node-period">{proj.period}</span>
+                            {(hasType || hasRole) && (
+                              <div className="node-tags">
+                                {hasType && (
+                                  <span className="type-chip">
+                                    {Array.isArray(proj.type)
+                                      ? proj.type.join(" / ")
+                                      : proj.type}
+                                  </span>
+                                )}
+                                {hasRole && (
+                                  <span className="role-chip">
+                                    {Array.isArray(proj.role)
+                                      ? proj.role.join(" / ")
+                                      : proj.role}
+                                  </span>
+                                )}
+                              </div>
+                            )}
+                          </div>
+                          <h4 className="node-title">{proj.title}</h4>
+                          <p className="node-summary">{proj.summary}</p>
                         </div>
-                        <h4 className="node-title">{proj.title}</h4>
-                        <p className="node-summary">{proj.summary}</p>
                       </div>
-                    </div>
-                  );
-                })}
+                    );
+                  })}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
