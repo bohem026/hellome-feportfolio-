@@ -1,5 +1,6 @@
 $bg-primary: #f4f4f2;
 $bg-card: #eef0ee;
+$bg-secondary: #f2f1ed;
 $bg-dark: #090909;
 $text-main: #0d0d0d;
 $text-muted: #666666;
@@ -26,9 +27,17 @@ body {
 
 .works-container {
   width: 100%;
-  max-width: 1440px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 4rem 4rem 8.5rem;
+
+  @media (max-width: 1024px) {
+    padding: 3.5rem 2.5rem 6.5rem;
+  }
+
+  @media (max-width: 768px) {
+    padding: 3rem 1.5rem 5rem;
+  }
 
   /* Header */
   .header {
@@ -39,6 +48,7 @@ body {
     border-bottom: 1px solid $border-color;
     font-size: 11px;
     font-weight: 600;
+    letter-spacing: 0.05em;
 
     &__left {
       display: flex;
@@ -48,6 +58,8 @@ body {
       .logo {
         font-size: 16px;
         font-weight: 800;
+        color: $text-main;
+        text-decoration: none;
       }
       .sub-tag {
         color: $text-muted;
@@ -57,11 +69,12 @@ body {
 
     &__nav {
       display: flex;
-      gap: 20px;
+      gap: 24px;
 
       .nav-link {
         color: $text-main;
         text-decoration: none;
+        padding-bottom: 2px;
 
         &.active,
         &:hover {
@@ -97,48 +110,73 @@ body {
 
   /* Title Section */
   .title-section {
-    padding: 30px 0 20px;
+    padding: 3.5rem 0 3rem;
+
+    @media (max-width: 768px) {
+      padding: 2rem 0 2.25rem;
+    }
 
     .title-meta {
-      font-size: 11px;
-      font-weight: 700;
+      font-family: monospace;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
       color: $text-muted;
-      margin-bottom: 12px;
+      text-transform: uppercase;
+      margin-bottom: 1.15rem;
     }
 
     .title-wrap {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
+      gap: 2rem;
 
       .main-title {
-        font-size: 48px;
+        margin: 0;
+        font-size: clamp(2.3rem, 4.8vw, 4.1rem);
         font-weight: 900;
-        letter-spacing: -0.02em;
+        line-height: 1.02;
+        letter-spacing: -0.03em;
+        color: $text-main;
 
         .count-badge {
-          font-size: 24px;
+          font-family: monospace;
+          font-size: clamp(1.1rem, 2vw, 1.55rem);
           color: $text-muted;
-          font-weight: 500;
+          font-weight: 700;
+          margin-left: 0.5rem;
+          vertical-align: super;
         }
       }
 
       .view-toggle {
         display: flex;
-        gap: 8px;
+        gap: 0.5rem;
 
         .toggle-btn {
-          background: transparent;
+          background: $bg-card;
           border: 1px solid $border-color;
-          padding: 6px 12px;
-          font-size: 10px;
-          font-weight: 700;
+          padding: 0.65rem 1.15rem;
+          font-family: monospace;
+          font-size: 0.7rem;
+          font-weight: 800;
+          letter-spacing: 0.06em;
+          color: $text-main;
           cursor: pointer;
+          transition:
+            background-color 0.15s ease,
+            color 0.15s ease,
+            border-color 0.15s ease;
+
+          &:hover {
+            border-color: $text-main;
+          }
 
           &.active {
-            background: #000;
-            color: #fff;
-            border-color: #000;
+            background: $bg-dark;
+            color: #ffffff;
+            border-color: $bg-dark;
           }
         }
       }
