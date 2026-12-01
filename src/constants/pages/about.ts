@@ -31,10 +31,10 @@ export const ABOUT_PROFILE = {
   philosophySub:
     "기획 의도를 명확한 컴포넌트 아키텍처로 풀어내고 확장 가능한 서비스를 구축합니다. 유연한 소통과 끈기 있는 문제 해결로 사용자와 팀 모두에게 신뢰받는 완성도 높은 웹 서비스를 만듭니다.",
   metrics: {
-    trainingPeriod: "02+ YEARS",
+    trainingPeriod: "03+ YEARS",
     trainingSub: "WEB & GAME DEV TRAINING",
-    mainStack: "TS / REACT / NEXT.JS",
-    sideStack: "SIDE: UNITY / UE5 / C++ / C#",
+    mainStack: "REACT / NEXT.JS / TS / SUPABASE",
+    sideStack: "UNITY / UE5 / C++ / C#",
     timezone: "UTC+9",
     timezoneSub: "SEOUL, SOUTH KOREA",
   },
