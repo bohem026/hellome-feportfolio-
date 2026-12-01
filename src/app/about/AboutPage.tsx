@@ -275,7 +275,7 @@ export function AboutPage() {
             <span className="card-label">DIRECT ELECTRONIC DISPATCH</span>
             <div className="email-display">
               <span className="sub">PRIMARY INBOX</span>
-              <a href="" onClick={handleCopyEmail}>
+              <a href="#" onClick={handleCopyEmail} className="email-address">
                 {ABOUT_PROFILE.contact.email}
               </a>
             </div>

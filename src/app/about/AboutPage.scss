@@ -801,6 +801,10 @@ body {
             letter-spacing: -0.015em;
             color: $bg-primary;
             word-break: break-all;
+
+            &:hover {
+              text-decoration: underline;
+            }
           }
         }
 
