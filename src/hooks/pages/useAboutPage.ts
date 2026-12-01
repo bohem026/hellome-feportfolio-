@@ -55,10 +55,7 @@ export function useAboutPage() {
   const handleCopyEmail = useCallback(async () => {
     try {
       await navigator.clipboard.writeText(ABOUT_PROFILE.contact.email);
-      triggerToast(
-        `이메일 주소가 복사되었습니다: ${ABOUT_PROFILE.contact.email}`,
-        "success",
-      );
+      triggerToast(`이메일 주소가 복사되었습니다.`, "success");
     } catch {
       triggerToast("클립보드 복사에 실패했습니다.", "danger");
     }
