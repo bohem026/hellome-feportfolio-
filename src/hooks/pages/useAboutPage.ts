@@ -36,6 +36,8 @@ export function useAboutPage() {
     type: "success",
   });
 
+  const [isCopied, setIsCopied] = useState(false);
+
   const triggerToast = useCallback(
     (message: string, type: ToastType = "success") => {
       setToastState({ open: true, message, type });
@@ -188,5 +190,6 @@ export function useAboutPage() {
     timezoneSlot,
     publishedProjectCount,
     isProjectsLoading,
+    isCopied,
   };
 }

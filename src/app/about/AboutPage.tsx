@@ -263,22 +263,11 @@ export function AboutPage() {
 
             <div className="cta-buttons">
               <Link href="/works" className="btn-primary">
-                EXPLORE ARCHIVED WORKS →
+                EXPLORE PROJECTS ↗
               </Link>
-              <button
-                type="button"
-                className="btn-secondary"
-                onClick={handleCopyEmail}
-              >
-                COPY EMAIL
-              </button>
-              <a
-                href={ABOUT_PROFILE.contact.resumeUrl}
-                onClick={(e) => handleComingSoon(e, "이력서(PDF) 다운로드")}
-                className="btn-text-link"
-              >
-                DOWNLOAD FULL CV (PDF — COMING SOON) ↗
-              </a>
+              <Link href="/contact" className="btn-secondary">
+                CONTACT US ↗
+              </Link>
             </div>
           </div>
 
@@ -286,9 +275,9 @@ export function AboutPage() {
             <span className="card-label">DIRECT ELECTRONIC DISPATCH</span>
             <div className="email-display">
               <span className="sub">PRIMARY INBOX</span>
-              <strong className="email-address">
+              <a href="" onClick={handleCopyEmail}>
                 {ABOUT_PROFILE.contact.email}
-              </strong>
+              </a>
             </div>
 
             <div className="external-links">
