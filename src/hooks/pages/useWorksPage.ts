@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useProjects, useDebounce } from "@/hooks";
 import { ViewMode } from "@/types";
@@ -57,6 +57,29 @@ export function useWorksPage() {
     router.push(`/works/${id}`);
   };
 
+  /**===============================================================
+   * hooks for custom dropdown below
+   =================================================================*/
+
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
+  const filterDropdownRef = useRef<HTMLDivElement | null>(null);
+
+  /**
+   * 바깥 영역 클릭 시 드롭다운 닫기
+   */
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        filterDropdownRef.current &&
+        !filterDropdownRef.current.contains(e.target as Node)
+      ) {
+        setIsFilterOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
   return {
     isLoading,
     error,
@@ -71,5 +94,8 @@ export function useWorksPage() {
     setViewMode,
     totalCount: projects.length,
     handleCardClick,
+    isFilterOpen,
+    setIsFilterOpen,
+    filterDropdownRef,
   };
 }

@@ -17,6 +17,9 @@ export function WorksPage() {
     filteredProjects,
     totalCount,
     handleCardClick,
+    isFilterOpen,
+    setIsFilterOpen,
+    filterDropdownRef,
   } = useWorksPage();
 
   return (
@@ -24,7 +27,7 @@ export function WorksPage() {
       {/* Main Title */}
       <section className="title-section">
         <div className="title-meta">
-          <span>● CATALOGUE // GITHUB REPOSITORY ARCHIVE</span>
+          <span>● GITHUB REPOSITORY ARCHIVE</span>
         </div>
         <div className="title-wrap">
           <h1 className="main-title">
@@ -50,25 +53,50 @@ export function WorksPage() {
       {/* Search & Filter Control Bar */}
       <section className="control-bar">
         <div className="search-input-box">
-          <span className="search-icon">🔍</span>
+          <span className="search-icon">⌕</span>
           <input
             type="text"
-            placeholder="Filter by title, stack, or description..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
+            placeholder="Search by title, stack, or description..."
           />
         </div>
 
-        <div className="category-filters">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              className={`cat-btn ${selectedCategory === cat ? "active" : ""}`}
-              onClick={() => setSelectedCategory(cat)}
-            >
-              {cat === "ALL" ? `ALL (${totalCount})` : cat}
-            </button>
-          ))}
+        <div className="category-dropdown" ref={filterDropdownRef}>
+          <button
+            type="button"
+            className={`dropdown-trigger ${isFilterOpen ? "is-open" : ""}`}
+            onClick={() => setIsFilterOpen((prev) => !prev)}
+            aria-expanded={isFilterOpen}
+            aria-haspopup="listbox"
+          >
+            <span className="trigger-prefix">CATEGORY //</span>
+            <span className="trigger-value">{selectedCategory}</span>
+            <span className="trigger-arrow">{isFilterOpen ? "▴" : "▾"}</span>
+          </button>
+
+          {isFilterOpen && (
+            <ul className="dropdown-menu" role="listbox">
+              {categories.map((cat) => {
+                const isSelected = selectedCategory === cat;
+                return (
+                  <li key={cat} role="option" aria-selected={isSelected}>
+                    <button
+                      type="button"
+                      className={`dropdown-option ${isSelected ? "is-selected" : ""}`}
+                      onClick={() => {
+                        setSelectedCategory(cat);
+                        setIsFilterOpen(false);
+                      }}
+                    >
+                      <span>{cat}</span>
+                      {isSelected && <span className="check-mark">●</span>}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
         </div>
       </section>
 
