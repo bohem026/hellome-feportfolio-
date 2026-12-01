@@ -76,25 +76,50 @@ export function useAboutPage() {
 
   /**
    * 타임라인 그룹 스크롤 감지
+   * 추가: 뷰포트 중앙 기준선에 가장 가까운 그룹을 activeGroupId로 설정
    */
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.getAttribute("data-group-id");
-            if (id) setActiveGroupId(id);
-          }
-        });
-      },
-      {
-        rootMargin: "-35% 0px -45% 0px",
-        threshold: 0.1,
-      },
-    );
+    let ticking = false;
 
-    groupRefs.current.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    const updateActiveGroup = () => {
+      const viewportCenter = window.innerHeight * 0.45;
+      let closestId: string | null = null;
+      let minDistance = Infinity;
+
+      groupRefs.current.forEach((el, id) => {
+        const rect = el.getBoundingClientRect();
+        // 화면에 조금이라도 보이는 카드 중에서 중앙 기준선과의 거리 계산
+        if (rect.bottom > 0 && rect.top < window.innerHeight) {
+          const cardCenter = rect.top + rect.height / 2;
+          const distance = Math.abs(viewportCenter - cardCenter);
+          if (distance < minDistance) {
+            minDistance = distance;
+            closestId = id;
+          }
+        }
+      });
+
+      if (closestId) {
+        setActiveGroupId(closestId);
+      }
+      ticking = false;
+    };
+
+    const handleScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateActiveGroup);
+        ticking = true;
+      }
+    };
+
+    updateActiveGroup();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
   }, []);
 
   /**

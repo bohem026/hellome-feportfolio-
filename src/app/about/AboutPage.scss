@@ -302,7 +302,7 @@ body {
       }
     }
 
-    .metrics-grid[data-reveal] {
+    [data-reveal] {
       opacity: 0;
       transform: translateY(16px);
       transition:

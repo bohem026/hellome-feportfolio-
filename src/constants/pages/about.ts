@@ -108,7 +108,7 @@ export const EXPERIENCE_MILESTONES: MilestoneItem[] = [
 
 export const EXPERIENCE_TIMELINE: TimelineGroupItem[] = [
   {
-    id: "group-personal",
+    id: "group-personal-hellome",
     period: "2026.09 — PRESENT",
     organization: "PERSONAL WORK",
     subtitle: "개인 프로젝트 작업",
@@ -159,7 +159,7 @@ export const EXPERIENCE_TIMELINE: TimelineGroupItem[] = [
     ],
   },
   {
-    id: "group-personal",
+    id: "group-personal-gh",
     period: "2025.03 — 2025.08",
     organization: "PERSONAL WORK",
     subtitle: "개인 프로젝트 작업",
@@ -177,7 +177,7 @@ export const EXPERIENCE_TIMELINE: TimelineGroupItem[] = [
   },
   {
     id: "group-sbs",
-    period: "2026.04 — 2026.08",
+    period: "2024.03 — 2025.11",
     organization: "SBS GAME ACADEMY",
     subtitle: "SBS게임아카데미 게임 개발 과정 수료",
     badge: "EDUCATION",
@@ -209,7 +209,7 @@ export const EXPERIENCE_TIMELINE: TimelineGroupItem[] = [
     ],
   },
   {
-    id: "group-personal",
+    id: "group-personal-cert",
     period: "2024.04.27",
     organization: "PERSONAL WORK",
     subtitle: "자격증 취득",

@@ -43,7 +43,7 @@ export const SlotNumber: React.FC<SlotNumberProps> = ({
           const digit = Number(char);
           // 각 자릿수마다 미세한 시차 적용
           // 기계식 카운터 느낌 연출
-          const delayMs = idx * 90;
+          const delayMs = idx * 180;
 
           return (
             <span className="slot-reel-window" key={idx} aria-hidden="true">
