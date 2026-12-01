@@ -41,7 +41,8 @@ export const SlotNumber: React.FC<SlotNumberProps> = ({
       <span className="slot-digits" aria-label={formatted}>
         {formatted.split("").map((char, idx) => {
           const digit = Number(char);
-          // 각 자릿수마다 미세한 시차(stagger)를 주어 기계식 카운터 느낌 연출
+          // 각 자릿수마다 미세한 시차 적용
+          // 기계식 카운터 느낌 연출
           const delayMs = idx * 90;
 
           return (

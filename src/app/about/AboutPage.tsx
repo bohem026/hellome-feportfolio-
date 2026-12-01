@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ABOUT_PROFILE,
@@ -10,6 +10,7 @@ import {
 import { useAboutPage } from "@/hooks";
 import { Toast } from "@/components/Toast";
 import { TechStackIcon } from "@/components/TechStackIcon";
+import { SlotNumber } from "@/components/SlotNumber";
 import "./AboutPage.scss";
 
 export function AboutPage() {
