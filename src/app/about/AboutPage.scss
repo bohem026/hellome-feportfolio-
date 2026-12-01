@@ -140,6 +140,21 @@ body {
         .status-dot {
           color: #008a2e;
           font-size: 0.55rem;
+
+          display: inline-block;
+          animation: statusPulse 2.2s ease-in-out infinite;
+        }
+      }
+
+      @keyframes statusPulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.35;
+          transform: scale(0.8);
         }
       }
 
