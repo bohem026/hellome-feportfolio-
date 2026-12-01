@@ -1,0 +1,36 @@
+.slot-metric-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums; // ✅ 숫자 자릿수 폭 고정으로 흔들림 방지
+
+  .slot-digits {
+    display: inline-flex;
+    overflow: hidden;
+    height: 1.15em;
+    line-height: 1.15em;
+    vertical-align: bottom;
+  }
+
+  .slot-reel-window {
+    display: inline-block;
+    height: 1.15em;
+    overflow: hidden;
+  }
+
+  .slot-reel-strip {
+    display: flex;
+    flex-direction: column;
+    will-change: transform;
+    transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .slot-digit {
+    display: block;
+    height: 1.15em;
+    line-height: 1.15em;
+  }
+
+  .slot-static {
+    display: inline-block;
+  }
+}
