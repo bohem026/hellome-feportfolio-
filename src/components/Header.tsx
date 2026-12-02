@@ -32,13 +32,18 @@ export function Header() {
     <>
       <header className="global-header">
         <div className="global-header__left">
-          <Link href="/" className="logo">
-            ARCH™
+          <Link href="/" className="logo" aria-label="HelloMe Home">
+            <span className="logo-mark" aria-hidden="true">
+              HM
+            </span>
+            <span className="logo-word">
+              HELLOME<span className="logo-dot">.</span>
+            </span>
           </Link>
           <span className="sub-tag">
-            ARCHIVE / EDITORIAL
+            GITHUB ARCHIVE
             <br />
-            SYS.REF 2026.09
+            2026
           </span>
         </div>
 
