@@ -119,26 +119,28 @@ export const DOSSIER_TERMINAL_ENTRIES = [
   },
   {
     cmd: "$ inspect --core-stack",
-    text: "React · Next.js (App Router) · TypeScript · SCSS 모듈 시스템.\n1px 그리드 규율과 WCAG 웹 접근성·Lighthouse 성능 최적화를 지향합니다.",
+    text: "React · Next.js · TypeScript · SCSS module.\n픽셀 단위 그리드 디자인과 Lighthouse 웹 접근성 및 성능 최적화를 지향합니다.",
   },
   {
     cmd: "$ run --serverless-ai-pipeline",
-    text: "Supabase (PostgreSQL, Auth, RLS, Edge Functions) & OpenAI API.\n데이터 동기화부터 AI 자동 요약·실시간 응대 챗봇까지 엔드투엔드 구축.",
+    text: "Supabase (PostgreSQL, Auth) · OpenAI API.\n데이터 동기화부터 AI 자동 요약, 실시간 응대 챗봇까지 엔드투엔드 구축.",
   },
 ];
 
 export const ENGINEERING_FAQS = [
   {
     id: 1,
-    question: "주로 어떤 기술 스택과 프론트엔드 아키텍처를 지향하나요?",
+    question:
+      "프론트엔드 개발에서 가장 중요하게 생각하는 역량과 설계 원칙은 무엇인가요?",
     answer:
-      "React, Next.js(App Router), TypeScript를 주력으로 사용하며, 예측 가능한 단방향 데이터 흐름과 엄격한 타입 안정성을 최우선으로 설계합니다. 스타일링은 모듈형 SCSS/CSS 토큰 시스템을 기반으로 1px 그리드 규율과 WCAG 웹 접근성, Lighthouse 성능 기준을 준수합니다.",
+      "변화하는 요구사항에도 흔들리지 않는 확장성과 짜임새 있는 구조입니다. 기획 의도를 컴포넌트 단위로 분해하고, 상태와 데이터 흐름을 투명하게 설계해 팀원 누구나 이해하고 유지보수하기 좋은 프로덕트를 만드는 데 집중합니다.",
   },
   {
     id: 2,
-    question: "백엔드(DB) 설계 및 AI API 워크플로우도 직접 구현하시나요?",
+    question:
+      "화면 구현 외에 백엔드 연동이나 새로운 기능 도입에도 유연하게 대응할 수 있나요?",
     answer:
-      "네, 프론트엔드 UI 구현을 넘어 Supabase 기반의 PostgreSQL 스키마 설계, Row Level Security(RLS) 권한 제어, Serverless Edge Functions 구축까지 엔드투엔드로 다룹니다. 또한 OpenAI API를 연동해 레포지토리 요약, 데이터 자동 분류, 실시간 응대 챗봇 등의 자동화 파이프라인을 프로덕션 환경에 통합한 경험이 있습니다.",
+      "네, 기획부터 시스템 설계, UI 구현, 서버·DB 연동, 실제 배포 검증까지 1인 개발과 팀 리딩을 통해 전 과정을 주도해 본 경험이 있습니다. 필요한 기술이라면 빠르게 학습해 서비스에 녹여내며, 끝까지 문제를 해결해 프로덕트의 완성도와 신뢰를 높입니다.",
   },
   {
     id: 3,
