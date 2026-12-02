@@ -338,9 +338,17 @@ body {
   /* Works Grid */
   .works-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    padding: 30px 0 60px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.75rem 2.25rem;
+    padding: 2.5rem 0 8.5rem;
+
+    @media (max-width: 1024px) {
+      padding: 2rem 0 6.5rem;
+    }
+
+    @media (max-width: 768px) {
+      padding: 1.5rem 0 5rem;
+    }
 
     .work-card {
       display: flex;
@@ -411,7 +419,15 @@ body {
 
   /* Works Table Mode */
   .works-table {
-    padding: 30px 0 60px;
+    padding: 2.5rem 0 8.5rem;
+
+    @media (max-width: 1024px) {
+      padding: 2rem 0 6.5rem;
+    }
+
+    @media (max-width: 768px) {
+      padding: 1.5rem 0 5rem;
+    }
 
     table {
       width: 100%;
@@ -445,8 +461,16 @@ body {
 
   /* Curatorial Breakdown */
   .breakdown-section {
-    padding: 40px 0;
+    padding: 8.5rem 0;
     border-top: 1px solid $border-color;
+
+    @media (max-width: 1024px) {
+      padding: 6.5rem 0;
+    }
+
+    @media (max-width: 768px) {
+      padding: 5rem 0;
+    }
 
     .section-header {
       display: flex;
@@ -533,11 +557,17 @@ body {
   .reserve-banner {
     background: $bg-dark;
     color: #fff;
-    padding: 40px;
+    padding: 4.5rem 4rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin: 40px 0;
+    gap: 3rem;
+    margin: 2.5rem 0 0;
+
+    @media (max-width: 768px) {
+      padding: 3.25rem 2rem;
+      margin-top: 1.5rem;
+    }
 
     .banner-left {
       .sub-tag {
@@ -593,11 +623,11 @@ body {
 @media (max-width: 992px) {
   .works-container {
     .works-grid {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .breakdown-section {
       .breakdown-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
   }
@@ -608,7 +638,7 @@ body {
     .title-section .title-wrap {
       flex-direction: column;
       align-items: flex-start;
-      gap: 16px;
+      gap: 1.25rem;
     }
     .control-bar {
       flex-direction: column;
@@ -621,7 +651,11 @@ body {
       .section-header {
         flex-direction: column;
         align-items: flex-start;
-        gap: 16px;
+        gap: 1.5rem;
+
+        .metrics-summary .summary-item {
+          align-items: flex-start;
+        }
       }
       .breakdown-grid {
         grid-template-columns: 1fr;
@@ -630,7 +664,7 @@ body {
     .reserve-banner {
       flex-direction: column;
       align-items: flex-start;
-      gap: 20px;
+      gap: 1.75rem;
     }
     .footer {
       flex-direction: column;
