@@ -3,7 +3,7 @@
 import { useState, useMemo, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useProjects, useDebounce } from "@/hooks";
-import { ViewMode } from "@/types";
+import { ViewMode, BreakdownCardItem, WorksBreakdownMetrics } from "@/types";
 
 export function useWorksPage() {
   const router = useRouter();
@@ -52,10 +52,110 @@ export function useWorksPage() {
     });
   }, [projects, selectedCategory, debouncedSearchTerm]);
 
-  // 클릭 이벤트 추가 (세부 페이지로 이동)
+  /**
+   * 클릭 이벤트 추가: 세부 페이지로 이동
+   * @param id
+   */
   const handleCardClick = (id: number | string) => {
     router.push(`/works/${id}`);
   };
+
+  /**===============================================================
+   * hooks for analytics of stacks below
+   =================================================================*/
+
+  const breakdownMetrics: WorksBreakdownMetrics = useMemo(() => {
+    const total = projects.length;
+    const denominator = total > 0 ? total : 1;
+
+    // 프로젝트별 스택 배열 정규화
+    const getNormalizedStacks = (
+      project: (typeof projects)[number],
+    ): string[] => {
+      const rawStacks =
+        project.categories ||
+        (project as { stacks?: string[] }).stacks ||
+        (project as { languages?: string[] }).languages ||
+        [];
+      return rawStacks.map((s) => s.toLowerCase().trim());
+    };
+
+    // 고유 기술 스택 총 개수 집계
+    const uniqueStackSet = new Set<string>();
+    projects.forEach((p) => {
+      getNormalizedStacks(p).forEach((st) => {
+        if (st) uniqueStackSet.add(st);
+      });
+    });
+
+    // 라이브 배포 URL 보유 프로젝트 수 집계
+    const deployedCount = projects.filter((p) => {
+      const candidate = p as {
+        live_url?: string | null;
+        demo_url?: string | null;
+        deploy_url?: string | null;
+      };
+      return Boolean(
+        candidate.live_url || candidate.demo_url || candidate.deploy_url,
+      );
+    }).length;
+
+    // 특정 키워드군을 포함하는 프로젝트 수 계산
+    const countByKeywords = (keywords: string[]) =>
+      projects.filter((p) => {
+        const stacks = getNormalizedStacks(p);
+        const cats = (p.categories || []).map((c) => c.toLowerCase());
+        const combined = [...stacks, ...cats];
+        return keywords.some((kw) =>
+          combined.some((item) => item.includes(kw)),
+        );
+      }).length;
+
+    const rawTracks = [
+      {
+        id: "track-frontend",
+        indexLabel: "01 // FRONTEND CORE",
+        keywords: ["react", "next", "typescript", "javascript"],
+        description: "ratio of frontend portfolio projects",
+      },
+      {
+        id: "track-styling",
+        indexLabel: "02 // UI & STYLING",
+        keywords: ["html", "css", "scss", "tailwind", "renewal"],
+        description: "ratio of web design portfolio projects",
+      },
+      {
+        id: "track-backend-ai",
+        indexLabel: "03 // SERVERLESS & AI",
+        keywords: ["supabase", "openai", "postgres", "deno", "ai"],
+        description: "ratio of fullstack portfolio projects",
+      },
+      {
+        id: "track-gamedev",
+        indexLabel: "04 // GAME & 3D ENGINE",
+        keywords: ["unity", "c#", "shader", "hlsl", "unreal", "game"],
+        description: "ratio of game development portfolio projects",
+      },
+    ];
+
+    const cards: BreakdownCardItem[] = rawTracks.map((track) => {
+      const count = countByKeywords(track.keywords);
+      return {
+        id: track.id,
+        indexLabel: track.indexLabel,
+        count,
+        percent: total > 0 ? Math.round((count / denominator) * 100) : 0,
+        description: track.description,
+      };
+    });
+
+    return {
+      totalRepos: total,
+      uniqueStackCount: uniqueStackSet.size,
+      deployedCount,
+      cards,
+    };
+  }, [projects]);
 
   /**===============================================================
    * hooks for custom dropdown below
@@ -93,6 +193,7 @@ export function useWorksPage() {
     viewMode,
     setViewMode,
     totalCount: projects.length,
+    breakdownMetrics,
     handleCardClick,
     isFilterOpen,
     setIsFilterOpen,

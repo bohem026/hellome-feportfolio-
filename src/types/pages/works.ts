@@ -10,3 +10,18 @@ export interface WorkProject {
 }
 
 export type ViewMode = "grid" | "table";
+
+export interface BreakdownCardItem {
+  id: string;
+  indexLabel: string;
+  count: number;
+  percent: number;
+  description: string;
+}
+
+export interface WorksBreakdownMetrics {
+  totalRepos: number;
+  uniqueStackCount: number;
+  deployedCount: number;
+  cards: BreakdownCardItem[];
+}
