@@ -219,43 +219,38 @@ body {
             line-height: 1;
             cursor: pointer;
             border: 1px solid #000000;
-            transition: all 0.2s ease;
+            transition:
+              background-color 0.18s ease,
+              color 0.18s ease,
+              border-color 0.18s ease,
+              opacity 0.18s ease;
 
+            /* 수정: 아웃라인 통일 */
             &.btn-outline {
               background: transparent;
               color: #000000;
 
+              &:hover:not(:disabled) {
+                background: #000000;
+                color: #ffffff;
+              }
+
               &:disabled {
-                opacity: 0.42;
+                opacity: 0.4;
                 cursor: not-allowed;
                 pointer-events: none;
               }
-
-              &.sync-all {
-                background-color: #e6e6e2;
-                border: 1px solid #111111;
-                color: #111111;
-                font-weight: 800;
-
-                &:hover:not(:disabled) {
-                  background-color: #d4d4ce;
-                  color: #111111;
-                }
-
-                &:active:not(:disabled) {
-                  background-color: #c4c4bd;
-                }
-
-                &:disabled {
-                  opacity: 0.5;
-                  cursor: not-allowed;
-                }
-              }
             }
 
+            /* GitHub 연동 버튼: 솔리드 블랙 강조 */
             &.btn-solid {
               background: #000000;
               color: #ffffff;
+
+              &:hover:not(:disabled) {
+                background: #333333;
+                border-color: #333333;
+              }
 
               &:disabled {
                 opacity: 0.4;
@@ -263,41 +258,20 @@ body {
               }
             }
 
-            /* ✅ & 를 붙여 button.btn-github-icon 으로 정상 매칭 */
+            /* 정사각형 GitHub 아이콘 버튼 */
             &.btn-github-icon {
-              width: 36px; // 높이와 동일한 1:1 정사각형
+              width: 36px;
               height: 36px;
               padding: 0;
               flex-shrink: 0;
 
-              /* 미연동 상태: 다른 버튼과 대비되는 시그널 에메랄드 포인트 컬러 */
-              &.connect {
-                background-color: #10b981;
-                border: 1px solid #000000;
-                color: #000000;
-
-                &:hover {
-                  background-color: #059669;
-                  color: #ffffff;
-                }
-              }
-
-              /* 연동 완료 상태: 다크 솔리드 + 호버 시 해제 경고 레드 */
-              &.is-connected {
-                background-color: #111111;
-                border: 1px solid #111111;
-                color: #faf9f6;
-
-                &:hover:not(:disabled) {
-                  background-color: #c62828;
-                  border-color: #c62828;
-                  color: #ffffff;
-                }
-
-                &:active:not(:disabled) {
-                  background-color: #7f1515;
-                  border-color: #7f1515;
-                }
+              /* 수정 */
+              /* - 연동 완료 상태에서도 솔리드 블랙 유지 */
+              /* - 호버 시 해제 경고 레드 */
+              &.is-connected:hover:not(:disabled) {
+                background-color: #c62828;
+                border-color: #c62828;
+                color: #ffffff;
               }
             }
           }
