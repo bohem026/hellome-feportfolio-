@@ -214,7 +214,7 @@ export function useContactPage() {
         ]);
 
         appendBotReplyWithDelay(
-          "아래 버튼을 통해 최신 이력서 PDF를 바로 내려받으실 수 있습니다. 주요 프로젝트의 상세 내용은 프로젝트 목록 페이지에서도 확인 가능합니다.",
+          "아래 버튼을 통해 이력서 PDF를 바로 다운로드하실 수 있습니다.",
           "resume_download",
         );
       }

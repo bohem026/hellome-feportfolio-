@@ -125,9 +125,6 @@ export function ContactPage() {
                         >
                           RESUME_2026.PDF ↓
                         </button>
-                        <Link href="/works" className="btn-works-jump">
-                          VIEW WORKS ARCHIVE ↗
-                        </Link>
                       </div>
                     )}
                   </div>
