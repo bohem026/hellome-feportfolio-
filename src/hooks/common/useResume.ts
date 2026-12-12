@@ -2,14 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { createClient } from "@/utils/supabase/client";
-
-export interface ResumeDocumentMeta {
-  id: string;
-  storage_path: string;
-  display_file_name: string;
-  file_size_label: string | null;
-  updated_at: string;
-}
+import { ResumeDocumentMeta } from "@/types/common";
 
 export function useResume() {
   const supabase = createClient();

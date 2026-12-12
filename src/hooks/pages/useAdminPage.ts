@@ -12,7 +12,7 @@ import {
   Inquiry,
   AdminTab,
 } from "@/types";
-import { useProjects, useGithubRepo } from "@/hooks";
+import { useProjects, useGithubRepo, useResume } from "@/hooks";
 import { ArchivingStep } from "@/components/RepoImportModal";
 import { ToastType } from "@/components/Toast";
 

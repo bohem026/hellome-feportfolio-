@@ -99,3 +99,14 @@ export interface SlotNumberProps {
   /** 숫자 뒤 고정 텍스트 */
   suffix?: string;
 }
+
+/* ==========================================================================
+   이력서 pdf 파일 등록 및 다운로드 관련 타입 정의
+   ========================================================================== */
+export interface ResumeDocumentMeta {
+  id: string;
+  storage_path: string;
+  display_file_name: string;
+  file_size_label: string | null;
+  updated_at: string;
+}
