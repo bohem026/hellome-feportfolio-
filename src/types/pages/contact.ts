@@ -1,11 +1,18 @@
 export type ChatSender = "bot" | "user";
 
+export interface ResumeAttachmentMeta {
+  fileName: string;
+  fileSize: string;
+  updatedAt: string;
+}
+
 export interface ChatMessage {
   id: string;
   sender: ChatSender;
   timestamp: string;
   text: string;
   actionType?: "resume_download" | "works_link";
+  resumeMeta?: ResumeAttachmentMeta;
 }
 
 export interface QuickAction {
