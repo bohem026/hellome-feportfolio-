@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
 // import { INITIAL_INQUIRIES } from "@/constants";
@@ -106,6 +106,9 @@ export function useAdminPage() {
   // - projects 목록: 관리자 인증(isAuthenticated)만 통과하면 조회 가능
   // - inquiries 목록: 관리자 인증 + GitHub OAuth 세션 모두 필요
   const isDataVisible = isAuthenticated && isGithubConnected;
+
+  // 추가: 이력서 파일 input 참조
+  const resumeInputRef = React.useRef<HTMLInputElement | null>(null);
 
   /**
    * DB에서 제안 목록 최신순 조회
@@ -778,6 +781,21 @@ export function useAdminPage() {
     }
   };
 
+  /**
+   * 이력서 파일 input 변경 이벤트 핸들러
+   * @param e
+   * @returns
+   */
+  const handleResumeInputChange = async (
+    e: React.ChangeEvent<HTMLInputElement>,
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    await handleUploadResume(file);
+    e.target.value = ""; // 같은 이름의 수정된 PDF를 재업로드할 때도 이벤트가 발생하도록 초기화
+  };
+
   return {
     isAuthLoading,
     isAuthenticated,
@@ -830,6 +848,8 @@ export function useAdminPage() {
     resumeDoc,
     isResumeLoading,
     isResumeUploading,
+    resumeInputRef,
     handleUploadResume,
+    handleResumeInputChange,
   };
 }

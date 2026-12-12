@@ -55,6 +55,12 @@ export function AdminPage() {
     handleOpenEditModal,
     handleCloseEditModal,
     handleUpdateProject,
+    resumeDoc,
+    isResumeLoading,
+    isResumeUploading,
+    resumeInputRef,
+    handleUploadResume,
+    handleResumeInputChange,
   } = useAdminPage();
 
   return (
@@ -168,6 +174,36 @@ export function AdminPage() {
             </div>
 
             <div className="console-actions">
+              {/* 1. 숨겨진 PDF 파일 입력 요소에 onChange 바인딩 */}
+              <input
+                ref={resumeInputRef}
+                type="file"
+                accept="application/pdf"
+                hidden
+                disabled={!isAuthenticated || isResumeUploading}
+                onChange={handleResumeInputChange}
+              />
+
+              {/* 2. 버튼 클릭 시 숨겨진 input을 트리거 */}
+              {/* + 현재 등록된 파일명 툴팁 표시 */}
+              <button
+                type="button"
+                className="btn-outline"
+                disabled={!isAuthenticated || isResumeUploading}
+                title={
+                  resumeDoc
+                    ? `${resumeDoc.display_file_name} (${resumeDoc.file_size_label ?? "PDF"})`
+                    : "NO RESUME PDF UPLOADED"
+                }
+                onClick={() => resumeInputRef.current?.click()}
+              >
+                {isResumeUploading
+                  ? "UPLOADING PDF..."
+                  : resumeDoc
+                    ? "↻ UPDATE RESUME PDF"
+                    : "+ UPLOAD RESUME PDF"}
+              </button>
+
               {/* GitHub Connect/Disconnect Button */}
               {isGithubConnected ? (
                 <>
