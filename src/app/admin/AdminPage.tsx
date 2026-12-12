@@ -210,7 +210,17 @@ export function AdminPage() {
                     : "+ UPLOAD RESUME PDF"}
               </button>
 
-              {/* 3. GitHub 연동 상태별 정사각형 아이콘 버튼 */}
+              {/* 3. 레포지토리 가져오기 버튼 */}
+              <button
+                type="button"
+                className="btn-solid"
+                disabled={!isGithubConnected || isRepoLoading || isSyncAll}
+                onClick={fetchGithubRepositories}
+              >
+                {isRepoLoading ? "LOADING..." : "+ IMPORT FROM REPO"}
+              </button>
+
+              {/* 4. GitHub 연동 상태별 정사각형 아이콘 버튼 */}
               {isGithubConnected ? (
                 <>
                   <button
@@ -230,8 +240,8 @@ export function AdminPage() {
                     aria-label="Disconnect GitHub"
                   >
                     <svg
-                      width="17"
-                      height="17"
+                      width="21"
+                      height="21"
                       viewBox="0 0 24 24"
                       fill="currentColor"
                       aria-hidden="true"
@@ -269,16 +279,6 @@ export function AdminPage() {
                   </button>
                 </div>
               )}
-
-              {/* 4. 레포지토리 가져오기 버튼 */}
-              <button
-                type="button"
-                className="btn-solid"
-                disabled={!isGithubConnected || isRepoLoading || isSyncAll}
-                onClick={fetchGithubRepositories}
-              >
-                {isRepoLoading ? "LOADING..." : "+ IMPORT FROM REPO"}
-              </button>
             </div>
           </div>
 
