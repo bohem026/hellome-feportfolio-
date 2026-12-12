@@ -3,6 +3,7 @@ export * from "./common/useDebounce";
 export * from "./common/useHeader";
 export * from "./common/useProjects";
 export * from "./common/useGithubRepo";
+export * from "./common/useResume";
 
 // Page-specific Hooks
 export * from "./pages/useAboutPage";
