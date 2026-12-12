@@ -15,35 +15,32 @@ export function useResume() {
   const supabase = createClient();
 
   const [resumeDoc, setResumeDoc] = useState<ResumeDocumentMeta | null>(null);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [isUploading, setIsUploading] = useState<boolean>(false);
-  const [isDownloading, setIsDownloading] = useState<boolean>(false);
-  const [error, setError] = useState<string | null>(null);
+  const [isResumeLoading, setIsResumeLoading] = useState<boolean>(true);
+  const [isResumeUploading, setIsResumeUploading] = useState<boolean>(false);
+  const [isResumeDownloading, setIsResumeDownloading] =
+    useState<boolean>(false);
 
   /**
    * DB에서 최신 이력서 메타데이터 조회
    */
   const fetchResumeMeta = useCallback(async () => {
     try {
-      setIsLoading(true);
-      setError(null);
+      setIsResumeLoading(true);
 
-      const { data, error: fetchError } = await supabase
+      const { data, error } = await supabase
         .from("site_documents")
         .select("*")
         .eq("id", "resume")
         .maybeSingle();
 
-      if (fetchError) throw fetchError;
-      setResumeDoc(data);
+      if (error) throw error;
+      setResumeDoc(data as ResumeDocumentMeta | null);
     } catch (err) {
-      const message =
-        err instanceof Error ? err.message : "이력서 정보 조회에 실패했습니다.";
-      setError(message);
+      console.error("Failed to fetch resume metadata:", err);
     } finally {
-      setIsLoading(false);
+      setIsResumeLoading(false);
     }
-  }, []);
+  }, [supabase]);
 
   useEffect(() => {
     fetchResumeMeta();
@@ -56,12 +53,11 @@ export function useResume() {
   const uploadResume = useCallback(
     async (file: File) => {
       if (file.type !== "application/pdf") {
-        throw new Error("PDF 파일만 업로드할 수 있습니다.");
+        throw new Error("PDF 형식의 파일만 업로드할 수 있습니다.");
       }
 
       try {
-        setIsUploading(true);
-        setError(null);
+        setIsResumeUploading(true);
 
         const storagePath = "latest/JooHusan_Resume.pdf";
         const fileSizeMb = `${(file.size / (1024 * 1024)).toFixed(2)} MB`;
@@ -88,16 +84,11 @@ export function useResume() {
         if (dbError) throw dbError;
 
         await fetchResumeMeta();
-      } catch (err) {
-        const message =
-          err instanceof Error ? err.message : "이력서 업로드에 실패했습니다.";
-        setError(message);
-        throw err;
       } finally {
-        setIsUploading(false);
+        setIsResumeUploading(false);
       }
     },
-    [fetchResumeMeta],
+    [supabase, fetchResumeMeta],
   );
 
   /**
@@ -106,8 +97,7 @@ export function useResume() {
    */
   const downloadResume = useCallback(async () => {
     try {
-      setIsDownloading(true);
-      setError(null);
+      setIsResumeDownloading(true);
 
       const res = await fetch("/api/resume/download");
       const data = await res.json();
@@ -122,22 +112,16 @@ export function useResume() {
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-    } catch (err) {
-      const message =
-        err instanceof Error ? err.message : "이력서 다운로드에 실패했습니다.";
-      setError(message);
-      throw err;
     } finally {
-      setIsDownloading(false);
+      setIsResumeDownloading(false);
     }
   }, []);
 
   return {
     resumeDoc,
-    isLoading,
-    isUploading,
-    isDownloading,
-    error,
+    isResumeLoading,
+    isResumeUploading,
+    isResumeDownloading,
     fetchResumeMeta,
     uploadResume,
     downloadResume,
