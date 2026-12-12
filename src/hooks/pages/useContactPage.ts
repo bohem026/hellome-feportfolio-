@@ -2,12 +2,21 @@
 
 import { createClient } from "@/utils/supabase/client";
 import { useState, useCallback, useRef, useEffect } from "react";
-import { ContactFormState, INITIAL_FORM_STATE, ChatMessage } from "@/types";
+import {
+  ContactFormState,
+  INITIAL_FORM_STATE,
+  ChatMessage,
+  ResumeAttachmentMeta,
+} from "@/types";
 import { COOLDOWN_STORAGE_KEY, COOLDOWN_DURATION_MS } from "@/constants";
+import { useResume } from "@/hooks";
 import { ToastType } from "@/components/Toast";
 
 export function useContactPage() {
   const supabase = createClient();
+
+  const { resumeDoc, isResumeLoading, isResumeDownloading, downloadResume } =
+    useResume();
 
   const [formData, setFormData] =
     useState<ContactFormState>(INITIAL_FORM_STATE);
@@ -106,6 +115,7 @@ export function useContactPage() {
     (
       botText: string,
       actionType?: ChatMessage["actionType"],
+      resumeMeta?: ResumeAttachmentMeta,
       delayMs = 650,
     ) => {
       setIsBotTyping(true);
@@ -119,6 +129,7 @@ export function useContactPage() {
             timestamp: getCurrentTimestamp(),
             text: botText,
             actionType,
+            resumeMeta,
           },
         ]);
       }, delayMs);
@@ -213,23 +224,53 @@ export function useContactPage() {
           },
         ]);
 
+        if (!resumeDoc) {
+          appendBotReplyWithDelay(
+            "현재 등록된 이력서 PDF 파일이 준비 중입니다.",
+          );
+          return;
+        }
+
         appendBotReplyWithDelay(
-          "아래 버튼을 통해 이력서 PDF를 바로 다운로드하실 수 있습니다.",
+          "아래 버튼을 통해 최신 이력서 PDF를 바로 다운로드하실 수 있습니다.",
           "resume_download",
+          {
+            fileName: resumeDoc.display_file_name,
+            fileSize: resumeDoc.file_size_label ?? "PDF",
+            updatedAt: new Date(resumeDoc.updated_at).toLocaleDateString(
+              "ko-KR",
+              {
+                year: "numeric",
+                month: "2-digit",
+                day: "2-digit",
+              },
+            ),
+          },
         );
       }
     },
-    [appendBotReplyWithDelay, isBotTyping, isSubmitting],
+    [appendBotReplyWithDelay, isBotTyping, isSubmitting, resumeDoc],
   );
 
   /**
-   * test
-   * 이력서 다운로드 실행 핸들러
+   * 이력서 다운로드 버튼 클릭 핸들러
+   * - 다운로드 중복 클릭 방지
+   * - 다운로드 실패 시 토스트 메시지 출력
    */
-  const handleDownloadResume = useCallback(() => {
-    // 실제 PDF 파일 경로가 public/files/RESUME.pdf 에 준비되면 링크 다운로드 실행
-    triggerToast("이력서 PDF 파일은 준비 중입니다.", "warning");
-  }, [triggerToast]);
+  const handleDownloadResume = useCallback(async () => {
+    if (isResumeDownloading) return;
+
+    try {
+      await downloadResume();
+      triggerToast("이력서 PDF 다운로드가 시작되었습니다.", "success");
+    } catch (err: any) {
+      console.error("handleDownloadResume error:", err);
+      triggerToast(
+        err.message || "이력서를 다운로드하는 중 문제가 발생했습니다.",
+        "danger",
+      );
+    }
+  }, [downloadResume, isResumeDownloading, triggerToast]);
 
   /**
    * 컨택트 메시지 유효성 검증
@@ -389,6 +430,7 @@ export function useContactPage() {
       validateForm,
       appendBotReplyWithDelay,
       triggerToast,
+      supabase,
     ],
   );
 
@@ -401,6 +443,8 @@ export function useContactPage() {
     nameInputRef,
     toastState,
     showScrollToBottom,
+    isResumeLoading,
+    isResumeDownloading,
     scrollToBottom,
     handleChatScroll,
     handleCloseToast,
