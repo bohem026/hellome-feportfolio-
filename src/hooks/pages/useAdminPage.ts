@@ -37,6 +37,9 @@ export function useAdminPage() {
     generateAiTroubleshooting,
   } = useGithubRepo();
 
+  const { resumeDoc, isResumeLoading, isResumeUploading, uploadResume } =
+    useResume();
+
   // 추가: 세션 로딩 상태(관리자 인증 모달 점멸 현상 방지)
   const [isAuthLoading, setIsAuthLoading] = useState(true);
   // 관리자 로그인 세션 확인_ sessionStorage 기반
@@ -758,6 +761,23 @@ export function useAdminPage() {
     triggerToast("취업 제안이 삭제되었습니다.", "success");
   };
 
+  /**
+   * 이력서 pdf 업로드 및 교체 핸들러
+   * @param file
+   */
+  const handleUploadResume = async (file: File) => {
+    try {
+      await uploadResume(file);
+      triggerToast(`이력서가 성공적으로 등록되었습니다.`, "success");
+    } catch (err: any) {
+      console.error("handleUploadResume error:", err);
+      triggerToast(
+        err.message || "이력서 업로드 중 오류가 발생했습니다.",
+        "danger",
+      );
+    }
+  };
+
   return {
     isAuthLoading,
     isAuthenticated,
@@ -807,5 +827,9 @@ export function useAdminPage() {
     handleSyncAllRepos,
     handleRemoveInquiry,
     refetchProjects,
+    resumeDoc,
+    isResumeLoading,
+    isResumeUploading,
+    handleUploadResume,
   };
 }
