@@ -290,12 +290,11 @@ body {
 
               /* 이력서 다운로드 말풍선 내부 버튼 */
               .bubble-inline-actions {
+                margin-top: 10px;
                 display: flex;
-                flex-wrap: wrap;
-                gap: 0.5rem;
-                margin-top: 0.85rem;
-                padding-top: 0.75rem;
-                border-top: 1px dashed #dcdcd8;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
 
                 .btn-resume-download {
                   background-color: #111111;
@@ -310,20 +309,33 @@ body {
                   &:hover {
                     background-color: #333333;
                   }
+
+                  &:disabled {
+                    opacity: 0.5;
+                    cursor: not-allowed;
+                  }
                 }
 
-                .btn-works-jump {
-                  background-color: #f7f7f5;
-                  color: #111111;
-                  border: 1px solid #d4d4d0;
-                  padding: 0.5rem 0.85rem;
-                  font-size: 0.72rem;
-                  font-weight: 700;
-                  letter-spacing: 0.04em;
-                  text-decoration: none;
+                .resume-file-meta {
+                  display: flex;
+                  flex-direction: column;
+                  gap: 2px;
+                  padding: 8px 10px;
+                  width: 100%;
+                  border: 1px solid rgba(17, 17, 17, 0.2);
+                  background-color: rgba(255, 255, 255, 0.6);
 
-                  &:hover {
-                    border-color: #111111;
+                  .file-name {
+                    font-size: 12px;
+                    font-weight: 700;
+                    color: #111111;
+                    word-break: break-all;
+                  }
+
+                  .file-sub {
+                    font-family: monospace;
+                    font-size: 10px;
+                    color: #666666;
                   }
                 }
               }
