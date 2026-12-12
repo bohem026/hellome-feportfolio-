@@ -171,7 +171,7 @@ body {
         .console-actions {
           display: flex;
           align-items: center;
-          gap: 12px;
+          gap: 0.65rem;
 
           .connect-btn-wrapper {
             position: relative;
@@ -219,6 +219,12 @@ body {
             &.btn-outline {
               background: transparent;
               color: #000000;
+
+              &:disabled {
+                opacity: 0.42;
+                cursor: not-allowed;
+                pointer-events: none;
+              }
 
               &.connect:hover {
                 background: #000000;
@@ -284,6 +290,28 @@ body {
               &:disabled {
                 opacity: 0.4;
                 cursor: not-allowed;
+              }
+            }
+
+            .btn-github-icon {
+              width: 38px;
+              height: 38px;
+              padding: 0;
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              flex-shrink: 0;
+
+              &.is-connected {
+                background-color: #111111;
+                color: #faf9f6;
+                border-color: #111111;
+
+                &:hover {
+                  background-color: #b91c1c; /* 연동 해제 호버 시 경고 톤 */
+                  border-color: #b91c1c;
+                  color: #ffffff;
+                }
               }
             }
           }
