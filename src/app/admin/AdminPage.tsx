@@ -164,7 +164,7 @@ export function AdminPage() {
               {/* GitHub Status Badge */}
               {isGithubConnected ? (
                 <span className="github-badge connected">
-                  ● GITHUB: CONNECTED ({githubUser})
+                  ● GITHUB: CONNECTED
                 </span>
               ) : (
                 <span className="github-badge disconnected">
@@ -174,7 +174,7 @@ export function AdminPage() {
             </div>
 
             <div className="console-actions">
-              {/* 1. 숨겨진 PDF 파일 입력 요소 */}
+              {/* 숨겨진 PDF 파일 입력 요소 */}
               <input
                 ref={resumeInputRef}
                 type="file"
@@ -185,6 +185,46 @@ export function AdminPage() {
                 }
                 onChange={handleResumeInputChange}
               />
+
+              {/* 1. Sync All 정사각형 아이콘 버튼 */}
+              {/* 추가: 동기화 중에는 '...' 표시 */}
+              {isGithubConnected && (
+                <button
+                  type="button"
+                  className="btn-outline btn-square-icon"
+                  disabled={isSyncAll || isRepoLoading}
+                  onClick={handleSyncAllRepos}
+                  title={
+                    isSyncAll
+                      ? "레포지토리 동기화 중..."
+                      : "전체 레포지토리 동기화 (Sync All)"
+                  }
+                  aria-label="Sync All Repositories"
+                >
+                  {isSyncAll ? (
+                    <span className="sync-dots" aria-hidden="true">
+                      •••
+                    </span>
+                  ) : (
+                    <svg
+                      width="17"
+                      height="17"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.3"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                      <path d="M3 3v5h5" />
+                      <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                      <path d="M16 16h5v5" />
+                    </svg>
+                  )}
+                </button>
+              )}
 
               {/* 2. 이력서 업로드 버튼 */}
               <button
@@ -203,68 +243,64 @@ export function AdminPage() {
                 onClick={() => resumeInputRef.current?.click()}
               >
                 {isResumeUploading
-                  ? "UPLOADING PDF..."
+                  ? "UPLOADING..."
                   : resumeDoc
-                    ? "↻ UPDATE RESUME PDF"
-                    : "+ UPLOAD RESUME PDF"}
+                    ? "↻ RESUME PDF"
+                    : "+ UPLOAD RESUME"}
               </button>
 
-              {/* 3. 동기화 및 레포지토리 가져오기 버튼 */}
-              {isGithubConnected && (
-                <button
-                  type="button"
-                  className="btn-outline"
-                  disabled={isSyncAll || isRepoLoading}
-                  onClick={handleSyncAllRepos}
-                >
-                  {isSyncAll ? "SYNCING..." : "↻ SYNC ALL"}
-                </button>
-              )}
-
+              {/* 3. 레포지토리 가져오기 버튼 */}
               <button
                 type="button"
                 className="btn-outline"
                 disabled={!isGithubConnected || isRepoLoading || isSyncAll}
                 onClick={fetchGithubRepositories}
               >
-                {isRepoLoading ? "LOADING..." : "+ IMPORT FROM REPO"}
+                {isRepoLoading ? "LOADING..." : "+ IMPORT REPO"}
               </button>
 
-              {/* 4. GitHub 연동/해제 정사각형 아이콘 버튼 */}
+              {/* 4. GitHub 연동 / 연동 해제 정사각형 아이콘 버튼 */}
               {isGithubConnected ? (
                 <button
                   type="button"
-                  className="btn-solid btn-github-icon is-connected"
+                  className="btn-solid btn-square-icon is-connected"
                   onClick={handleOpenDisconnectModal}
                   title={`GitHub 연동 해제 (${githubUser})`}
                   aria-label="Disconnect GitHub"
                 >
+                  {/* 연결 끊김 SVG 아이콘 */}
                   <svg
-                    width="21"
-                    height="21"
+                    width="18"
+                    height="18"
                     viewBox="0 0 24 24"
-                    fill="currentColor"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
                     aria-hidden="true"
                   >
-                    <path
-                      fillRule="evenodd"
-                      clipRule="evenodd"
-                      d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
-                    />
+                    <path d="m18.84 12.25 1.72-1.71h-.02a5.004 5.004 0 0 0-.12-7.07 5.006 5.006 0 0 0-6.95 0l-1.72 1.71" />
+                    <path d="m5.17 11.75-1.71 1.71a5.004 5.004 0 0 0 .12 7.07 5.006 5.006 0 0 0 6.95 0l1.71-1.71" />
+                    <line x1="8" y1="2" x2="8" y2="5" />
+                    <line x1="2" y1="8" x2="5" y2="8" />
+                    <line x1="16" y1="19" x2="16" y2="22" />
+                    <line x1="19" y1="16" x2="22" y2="16" />
                   </svg>
                 </button>
               ) : (
                 <div className="connect-btn-wrapper">
                   <button
                     type="button"
-                    className="btn-solid btn-github-icon"
+                    className="btn-solid btn-square-icon"
                     onClick={handleConnectGithub}
                     title="Connect GitHub Account"
                     aria-label="Connect GitHub Account"
                   >
+                    {/* GitHub 대표 로고 SVG 아이콘 */}
                     <svg
-                      width="21"
-                      height="21"
+                      width="20"
+                      height="20"
                       viewBox="0 0 24 24"
                       fill="currentColor"
                       aria-hidden="true"
