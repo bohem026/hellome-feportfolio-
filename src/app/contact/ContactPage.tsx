@@ -16,6 +16,7 @@ export function ContactPage() {
     nameInputRef,
     toastState,
     showScrollToBottom,
+    isResumeDownloading,
     scrollToBottom,
     handleChatScroll,
     handleCloseToast,
@@ -118,12 +119,27 @@ export function ContactPage() {
                     {/* 이력서 즉시 다운로드 액션 카드 */}
                     {msg.actionType === "resume_download" && (
                       <div className="bubble-inline-actions">
+                        {msg.resumeMeta && (
+                          <div className="resume-file-meta">
+                            <span className="file-name">
+                              {msg.resumeMeta.fileName}
+                            </span>
+                            <span className="file-sub">
+                              {msg.resumeMeta.fileSize} · UPDATED{" "}
+                              {msg.resumeMeta.updatedAt}
+                            </span>
+                          </div>
+                        )}
+
                         <button
                           type="button"
                           className="btn-resume-download"
+                          disabled={isResumeDownloading}
                           onClick={handleDownloadResume}
                         >
-                          RESUME_2026.PDF ↓
+                          {isResumeDownloading
+                            ? "PREPARING PDF..."
+                            : `${msg.resumeMeta?.fileName ?? "RESUME_2026.PDF"} ↓`}
                         </button>
                       </div>
                     )}
